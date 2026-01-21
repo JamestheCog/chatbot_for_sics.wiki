@@ -36,3 +36,27 @@ First things first, head onto SQLitecloud's [official webpage](https://dashboard
 1. Once a project, a database, and a table have been created, click on the "Connect" button on the bottom left hand side of SQLitecloud's side menu.  This should bring up a popup menu that will display several pieces of information, including but not limited to your connection key.  Save this string (and its subsequent copies) into your copy of the `.env` file!
 
 If you're not seeing your connection string and / or SQLitecloud is returning an error message when you try to access your connection string, then do ensure that your selected user in the pop-up menu is an administrative role (if not one that has edit access to the database table)!
+
+## Gemini
+
+| Environment Variable to Change | Purpose | 
+| - | - |
+| `GEMINI_API_KEY` | Needed to access Gemini's API (i.e., so that the application's core functionality is present |
+| `PROMPT_PATH` | The relative file path (from the project's root directory) to the `base_bot_prompt.txt` prompt.  This text file contains the encrypted prompt used to construct the underlying AI assistant that the application wraps around. |
+
+Gemini's services have both free and paid tiers - but at least during the time of writing - I found that its free-tier services were more than sufficient for our purposes at the time (i.e., we were merely trialing the project out on willing and able caretakers and their care recipients).  Nevertheless - to generate your own Gemini API key:
+
+1. Head onto [Google's AI Studio](https://aistudio.google.com/), login to it with your Google account (or create one if you don't already have one), and click on the "Get API Key" option on the bottom left hand corner of the webpage.
+1. Then, access the "Projects" page in the same left sidebar menu and create a new project - this project can be named anything.
+1. Return to the "Get API Key" page and create a new (free) API key under your newly-created project.  Paste this newly-generated key into your `.env` file!
+
+Gemini's free-tier rate limits might change in the future, but it's pretty generous last I checked - so much so that it accommodates up to 1,000 requests per day (per project)!  As for that `PROMPT_PATH` variable - well - so long as you are able to access a different location on your project setup where `base_bot_prompt.txt` resides, feel free to change this to anything else you want (or leave the value of this environment as is if you're satisfied with it)!
+
+## Sinatra 
+
+There's nothing much to do here - merely ensure that Sinatra is installed on your machine lest this don't function as expected!  Sinatra and the rest of the application's Ruby dependencies (i.e., "gems" as we rubyists call them) are all listed in the `Gemfile` file in the project's root directory.  Run the following block of code in the command line to install those said dependencies; as always, please ensure that your command line is operating in the project's root directory before running the following:
+
+```
+gem install bundle   # <-- Bundler functions similarly to gem install <insert gem name here>, but ensures that gem versions are the same.
+bundle install       # <-- Installs the gems outlined in `Gemfile`.
+```
