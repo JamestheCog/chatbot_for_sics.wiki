@@ -1,5 +1,3 @@
-# Welcome!
-
 This is the official, all-in-one wiki for the **S**erious **I**llness (i.e., **SI**) chatbot project started by Kevin - a (former) member of the 3SI Lab at the National Cancer Center Singapore!  Consider this page and its sub-pages official (and hopefully comprehensive) documentation for the Chatbot - including but not limited to:
 
 1. The bot's intended use case and features.
@@ -15,7 +13,7 @@ Speaking of the last point in the above numbered list, the overwhelming majority
 
 Otherwise, please feel free to browse through the wiki as and when you wish!  
 
-## Contacts
+# Contacts
 
 This guide was initially written by Kevin - a former member of the 3SI Lab and also the sole (self-taught) engineer behind the chatbot's inner workings.  There is also another lab member - Celine - who's the lead and the coordinator behind the project (though this repository won't really concern her *too* much)!  And of course, Dr. Jolene (i.e., the lab's professional investigator) overseeing everything going on in the lab!
 
@@ -27,7 +25,7 @@ That said - Kevin may or may not be around the lab by the time you read this sen
 
 More contacts will be (hopefully) added here as and when necessary in the future, but definitely do take note of the above for now!
 
-## Resources for Learning Ruby
+# Resources for Learning Ruby
 
 Like I mentioned at the beginning of this page, the overwhelming majority of this project is written in Ruby.  However, Ruby is a pretty uncommon language in the grand scheme of things in 2026 (or whatever year you may be reading this in) - so much so that as of the time of writing (i.e., Wednesday, 21^st^ January, 2026), Ruby is currently rank #27 on the TIOBE's January 2026 programming language rankings!  Because of this, Ruby is also something that's not really taught anymore past its Ruby on Rails boom sometime back around the 2010s - a problem for this project given its very much Ruby nature.  
 
