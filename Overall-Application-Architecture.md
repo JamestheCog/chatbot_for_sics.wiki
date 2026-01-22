@@ -1,4 +1,6 @@
-![Overview of the application's architecture](url)
+<p align = "center">
+<img src = "https://drive.google.com/uc?export=view&id=1SzcqkL8D5Apb0mp8AOvF9eHAEY0S_ihw" align = "center"/>
+</p>
 
 If you recall from the [Setting Up the Application] page of this wiki, this project has numerous dependencies in and outside of Ruby's gem ecosystem.  However, the one thing I did not discuss over there (that I will here) is how the different components of the application work with one another to make the application what it currently is as of the time of writing - hence the above diagram!  Long story short:
 
