@@ -39,11 +39,11 @@ First things first, head onto SQLitecloud's [official webpage](https://dashboard
 
    ```sql
    CREATE TABLE patient_conversations (
-      user_id TEXT
+      user_id         TEXT
       conversation_id TEXT
-      role TEXT
-      time_messaged TEXT
-      message TEXT
+      role            TEXT
+      time_messaged   TEXT
+      message         TEXT
    )
    ```
 
