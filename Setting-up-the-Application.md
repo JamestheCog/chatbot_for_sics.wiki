@@ -1,5 +1,15 @@
 Because the application is primarily written in Ruby, Windows users will need to first install Ruby onto their machines prior to cloning this repository onto it (i.e., Ruby should come as a pre-installed program for iOS users).  Not to worry though - those who need Ruby installed can install the said language on its [official homepage](https://www.ruby-lang.org/en/) (i.e., there should be a download button right smack in the middle of its homepage); simply follow the instructions that come with the installer and you should be set!  
 
+## Cloning this Repository
+
+This repository is publicly-available and will always be (well, it kinda has to anyways lest Render is unable to perform continuous deployment) - short of heading to this repository's codebase and downloading everything as a `.zip` file, you can clone this repository onto your machine with the repository's following URL: `https://github.com/JamestheCog/chatbot_for_sics.git`.  In other words, do navigate to your preferred working location on your machine via the command line and run the following:
+
+```
+git clone https://github.com/JamestheCog/chatbot_for_sics.git
+```
+
+And you should be good to go!
+
 ## Environment Variables
 
 The project itself has a number of dependencies in its `.env` file - specifically, the following in the below table:
