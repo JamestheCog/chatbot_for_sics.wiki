@@ -60,3 +60,14 @@ There's nothing much to do here - merely ensure that Sinatra is installed on you
 gem install bundle   # <-- Bundler functions similarly to gem install <insert gem name here>, but ensures that gem versions are the same.
 bundle install       # <-- Installs the gems outlined in `Gemfile`.
 ```
+
+And you should be set after this!
+
+## FAQs
+
+Chances are that you may have some questions pertaining to the overall setup of this project, in which case, I'll do my best to answer them!  Rest assured - if your question is not here, do feel free to contact Kevin if need be!
+
+1. **Why was Ruby chosen to build this application?  Why not Python, JavaScript, or something more mainstream?** 
+   
+   Honestly?  There's no reason in particular why Ruby was chosen - it was one of the very first languages Kevin picked up during his teenage days (i.e., when he was barely learning how to code), so when he was asked to build something fast for this project, Ruby was just the language he defaulted to!  Fortunately for him, this application is still pretty small so far - but a full-scale migration to another framework and / or another language altogether might be in the horizon depending on the project's future!
+   
