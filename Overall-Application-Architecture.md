@@ -7,6 +7,8 @@ If you recall from the [Setting Up the Application] page of this wiki, this proj
 1. **Application**: this is a web application built with Sinatra (i.e., Ruby) and hosted on Render.  It's also the only outward-facing component in the diagram - the only part caregivers and the rest of the internet will see should they chance across the application!
 1. **Database**: this component serves to log any sent messages - either by the chatbot or the user.
 1. **Gemini**: this is the underlying AI model (i.e., Google's [Gemini-2.5-Flash](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash)) that the entire chatbot depends on to be able to communicate with users.
+1. **MailerSend**: this is the mail sending service that will be used to send conversations to the specified email address (in the `.env` file) for a particular day.
+1. **Cronjob**: the only component of the application not previously mentioned in the wiki's other pages; this Cronjob prevents the chatbot from experiencing cold starts (i.e., Render spins down applications that have been inactive for 15 minutes), the database from becoming inactive (i.e., free SQLitecloud databases take a nap after 12 hours' worth of inactivity), and also ensures that that MailerSend point above is executed.
 
 Each and every time that a user accesses the webpage and enters a message, the following happens:
 
@@ -16,4 +18,4 @@ Each and every time that a user accesses the webpage and enters a message, the f
 1. The said response is then logged in the database via the same helper function again
 1. The response is then displayed to the user on the application's front-end.  
 
-Otherwise, do note that the application is capable of internally tracking users' message history - however, this does *not* include small image uploads (i.e., less than four kilobytes); mostly text for now!
+Otherwise, do note that the application is capable of internally tracking users' message history (via a user-defined class `MessageLogger`) - however, this does *not* include small image uploads (i.e., less than four kilobytes); mostly text for now!
