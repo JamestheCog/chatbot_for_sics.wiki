@@ -103,5 +103,6 @@ Chances are that you may have some questions pertaining to the overall setup of 
    
    Honestly?  There's no reason in particular why Ruby was chosen - it was one of the very first languages Kevin picked up during his teenage days (i.e., when he was barely learning how to code), so when he was asked to build something fast for this project, Ruby was just the language he defaulted to!  Fortunately for him, this application is still pretty small so far - but a full-scale migration to another framework and / or another language altogether might be in the horizon depending on the project's future (though that's another story for another day)!
 
-1. **?**
-   
+1. **Is MailerSend the same thing as those `SENDMAIL` variables in the `.env` file template?**
+
+   Yep - they are!  That's just an oversight on Kevin's part; he mis-remembered and -called MailerSend as "SendMail" for a period of time!  Rest assured though - this will not affect anything in the chatbot's operation! 
