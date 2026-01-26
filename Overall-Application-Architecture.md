@@ -18,4 +18,24 @@ Each and every time that a user accesses the webpage and enters a message, the f
 1. The said response is then logged in the database via the same helper function again
 1. The response is then displayed to the user on the application's front-end.  
 
-Otherwise, do note that the application is capable of internally tracking users' message history (via a user-defined class `MessageLogger`) - however, this does *not* include small image uploads (i.e., less than four kilobytes); mostly text for now!
+Otherwise, do note that the application is capable of internally tracking users' message history (via a user-defined class `MessageLogger`) - however, this does *not* include small image uploads (i.e., less than four kilobytes); mostly text for now!  I'll also talk more about each individual component below:
+
+## Individual Components
+
+### Gemini
+
+| Relevant Files in Codebase | Purpose |
+| - | - |
+| `./utils/chat.rb` | Contains utilities for decrypting `./resources/base_bot_prompt.txt` and fetching model responses from Gemini's servers|
+| `./utils/classes/message_logger.rb` | Contains the user-defined `MessageLogger` class mentioned above - this object is responsible for storing user conversations |
+
+Like I mentioned earlier, Gemini (i.e., Gemini-2.5-Flash) is the underlying LLM behind the entire chatbot.  However, there are a couple of things to note when editing the items in the above table:
+
+#### `get_model_response`
+
+This function accepts two arguments:
+
+1. `conversation_history`: an array containing the user's conversation with the chatbot.  This is obtained from the `messages` attribute of the current `MessageLogger` instance in the user's session.
+1. `num_attempts`: the number of attempts the function should try to fetch a response from Gemini.
+
+The thing about Gemini is that depending on when an API call is made, its servers can be *hammered* - during which you might end up with error 503s that might cause the application to malfunction.  Hence, the function will attempt to fetch a response from the model `num_attempts` amount of times (during which an exponential delay with a random jiter is utilized) - after which it automatically fails.
