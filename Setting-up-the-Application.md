@@ -8,7 +8,7 @@ This repository is publicly-available and will always be (well, it kinda has to 
 git clone https://github.com/JamestheCog/chatbot_for_sics.git
 ```
 
-And you should be good to go!
+And you should be good to go!  The instructions for running the application locally should be available in the repository's README.md file; any dependencies used are also listed in the `Gemfile` present!
 
 ## Environment Variables
 
