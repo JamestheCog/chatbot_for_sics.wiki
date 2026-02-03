@@ -1,5 +1,5 @@
 <p align = "center">
-<img src = "https://drive.google.com/uc?export=view&id=1SzcqkL8D5Apb0mp8AOvF9eHAEY0S_ihw" align = "center"/>
+<img src = "https://drive.google.com/uc?export=view&id=1cbx7_ddG8RRSzTxeHnzGRhZiBhHafqoI" align = "center"/>
 </p>
 
 If you recall from the [Setting Up the Application] page of this wiki, this project has numerous dependencies in and outside of Ruby's gem ecosystem.  However, the one thing I did not discuss over there (that I will here) is how the different components of the application work with one another to make the application what it currently is as of the time of writing - hence the above diagram!  Long story short:
@@ -38,4 +38,16 @@ This function accepts two arguments:
 1. `conversation_history`: an array containing the user's conversation with the chatbot.  This is obtained from the `messages` attribute of the current `MessageLogger` instance in the user's session.
 1. `num_attempts`: the number of attempts the function should try to fetch a response from Gemini.
 
-The thing about Gemini is that depending on when an API call is made, its servers can be *hammered* - during which you might end up with error 503s that might cause the application to malfunction.  Hence, the function will attempt to fetch a response from the model `num_attempts` amount of times (during which an exponential delay with a random jiter is utilized) - after which it automatically fails.
+The thing about Gemini is that depending on when an API call is made, its servers can be *hammered* - during which you might end up with error 503s that might cause the application to malfunction.  Hence, the function will attempt to fetch a response from the model `num_attempts` amount of times (during which an exponential delay with a random jitter is utilized) - after which it automatically fails.  Unfortunately, there's no way of knowing when this might happen, so one can only hope for the best and try to avoid this problem with multiple calls at different time points!
+
+### Database
+
+Like previously mentioned, we're using [SQLitecloud](https://dashboard.sqlitecloud.io/) as our database service.  However, because this database service of ours' is currently on SQLitecloud's free-tier services, any project on its platform will be immediately spun down after 12 hours of inactivity.  So, I've attempted a workaround this with one of the application's (hidden) routes: `/wake_database`!  The route itself accepts a POST request and expects a JSON payload with the following schema:
+
+```json
+{
+  "authorization" : {"password" : "<password here>"}
+}
+```
+
+After which (i.e., following successful authentication) a simple SQL query will be sent to SQLitecloud to be run!  Fortunately for us, I don't think SQLitecloud has imposed any hard limits for long a database or a project can be active (unlike Render), so we should be good for now!
