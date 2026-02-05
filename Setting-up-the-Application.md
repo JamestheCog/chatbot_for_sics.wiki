@@ -95,20 +95,6 @@ Nevertheless, I initially ran with Mailersend as it was the first service I land
 1. Then, click on the "API" button on the lower right corner of the page - doing so should bring you to an API key creation page.  Ensure that your API key has "full access" (i.e., we probably won't need all features of the API, but it's better to have too much access than too little if ever our needs change) - this is important as API keys *cannot be edited or viewed post-creation*.
 1. Copy the API key that is generated and paste it into your copy of the `.env` file.  And while you're here, do also enter your email and the name associated with the email!
 
-## Cronjobs
-
-<center>
-![FastCron Dashboard]()
-</center>
-
-A **cronjob** is a scheduled task that runs on a routine basis - capable of doing a variety of tasks.  In the application's case, it depends on a service called [FastCron](https://www.fastcron.com/) to perform three different actions:
-
-1. Ping the `/ping` path in the application to wake it up.  This is because Render automatically spins down free applications that are inactive for over 15 minutes (after which there's going to be some latency for Render to start the application up again); granted - this is going to be a mild annoyance for the bot's users, but also somewhat problematic in light of one of the cronjob's other purposes: to keep the database service that the bot relies on to log messages up and running!
-
-1. Also ping another hidden path `/wake_database` in the application's routes to wake SQLitecloud - the database service that this bot runs off of - up.  Like Render, SQLitecloud will also temporarily deactivate projects (and by extension, databases) that have been inactive for a certain period of time.  Fortunately for us, SQLitecloud is *a lot* more lenient - a 12-hour limit instead of a 15-minute one - but it's also a far more critical piece of the application!  If this services sleeps on us, the bot will crash (i.e., return nothing but errors when a user tries to interact with the bot)!
-
-1. Pings a third hidden route named `/fetch_conversations` that - as the route's name suggests - fetches conversations.  If there are any conversations logged for the day, the application first retrieves the said conversations into multiple text files (based on different sessions); those text files are then sent over to the email specified in the application's `.env` files.
-
 ## FAQs
 
 Chances are that you may have some questions pertaining to the overall setup of this project, in which case, I'll do my best to answer them!  Rest assured - if your question is not here, do feel free to contact Kevin if need be!
